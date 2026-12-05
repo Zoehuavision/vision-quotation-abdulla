@@ -23,14 +23,36 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Ensure Pages is enabled
+        continue-on-error: true
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          API="https://api.github.com/repos/${{ github.repository }}/pages"
+          echo "GET $API"
+          curl -sS -o /tmp/pages.json -w "status=%{http_code}\n" \
+            -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" "$API" || true
+          cat /tmp/pages.json || true
+          if ! grep -q '"html_url"' /tmp/pages.json 2>/dev/null; then
+            echo "POST $API"
+            curl -sS -o /tmp/create.json -w "status=%{http_code}\n" -X POST \
+              -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" \
+              -H "Content-Type: application/json" \
+              -d '{"build_type":"workflow"}' "$API" || true
+            cat /tmp/create.json || true
+          fi
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
           enablement: true
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
