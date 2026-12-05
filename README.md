@@ -4,6 +4,7 @@ Interactive web version of the Proforma Invoice issued to **Amdad Trading & Cont
 
 | | |
 |---|---|
+| Live site | https://zoehuavision.github.io/vision-quotation-abdulla/ |
 | Document | Proforma Invoice **VC2026092805** |
 | Date | 2026/09/28 |
 | Seller | FUAN VISION MACHINERY & ELECTRIC CO.,LTD |
@@ -30,9 +31,9 @@ Commit to `main` and the site redeploys automatically.
 
 ## Deploy
 
-Every push to `main` runs `.github/workflows/pages.yml`, which enables GitHub Pages
-on first run and publishes the site. The public URL is shown in the workflow output
-(`https://<user>.github.io/vision-quotation-abdulla/`).
+Every push to `main` runs `.github/workflows/pages.yml`, which publishes the site to
+GitHub Pages. The workflow is idempotent: it enables Pages if needed, then deploys the
+repository root as a static site. No build step, no dependencies.
 
 ## Local preview
 
