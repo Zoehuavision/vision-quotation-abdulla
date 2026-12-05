@@ -21,11 +21,11 @@
     var search = [it.no, it.model, it.type, it.desc].join(' ').toLowerCase();
     return '<div class="trow" data-type="' + esc(it.type) + '" data-q="' + esc(search) + '">' +
       '<span class="c-no">' + pad2(it.no) + '</span>' +
-      '<span class="c-img"><span class="thumb"><img src="' + esc(it.img) + '" alt="' + esc(it.model) + '" width="64" height="46"></span></span>' +
+      '<span class="c-img"><span class="thumb"><img src="' + esc(it.img) + '" alt="' + esc(it.model) + '" width="104" height="104"></span></span>' +
       '<span class="p-main"><span class="p-model">' + esc(it.model) + '</span><span class="p-type">' + esc(it.type) + '</span></span>' +
       '<span class="c-desc"><span class="p-desc">' + esc(it.desc || '—') + '</span></span>' +
       '<span class="c-qty">' + esc(it.qty) + '</span>' +
-      '<span class="c-unit">' + esc(it.unit) + '</span>' +
+      '<span class="c-unit"><b class="unit">' + esc(it.unit) + '</b></span>' +
       '<span class="c-amt">' + esc(it.total) + '</span>' +
       '</div>';
   }
