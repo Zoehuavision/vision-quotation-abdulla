@@ -1,0 +1,38 @@
+name: Sync site files
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/sync.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download site files
+        run: |
+          set -e
+          curl -fsSL "https://aka.doubaocdn.com/s/TU8mH5Vljf" -o index.html
+          curl -fsSL "https://aka.doubaocdn.com/s/D3Ee3deAcB" -o style.css
+          curl -fsSL "https://aka.doubaocdn.com/s/XR9Yar3SBj" -o app.js
+          curl -fsSL "https://aka.doubaocdn.com/s/8YVtCauTUT" -o data.js
+          ls -l index.html style.css app.js data.js
+
+      - name: Commit changes
+        run: |
+          git config user.name "Zoehuavision"
+          git config user.email "huayuetian55@gmail.com"
+          git add index.html style.css app.js data.js
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "Quotation v2: larger product photos, highlighted unit price, original item names"
+            git push
+          fi
